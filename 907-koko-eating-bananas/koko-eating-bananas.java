@@ -1,36 +1,35 @@
 class Solution {
     public int minEatingSpeed(int[] piles, int h) {
-        int n  = piles.length;
-        int lo = 1;
-        int hi = Arrays.stream(piles)
-                    .max()
-                    .getAsInt();
+        if(piles.length > h) return Integer.MAX_VALUE;
 
-        int ans = -1;// default ans , what if there is piles > hours
+        int max = Arrays.stream(piles).max().getAsInt();
 
-        while(lo <= hi)
-        {   int mid = lo + (hi - lo)/2;//speed of eating
+        int low = 0, high = max;// eating speed
+        int ans = max;
+        while(low <= high){
 
+            int mid = low + (high - low)/2;
 
-            if(check(mid,piles,h)==1){
+            if(check(mid,h,piles)){
                 ans = mid;
-                hi = mid - 1;
+                high = mid - 1;
             }
             else{
-                lo = mid + 1;
+                low = mid + 1;
             }
         }
 
         return ans;
     }
-    private int check(int mid, int[] piles, int hours){
-        long hoursRequired = 0;
 
-        for(int val : piles){
-            hoursRequired += val % mid == 0 ? val/ mid : val/mid + 1;
-        }
+    private boolean check(int speed, int alwdHrs, int[] piles){
+         int hrs = 0;
 
-        if(hoursRequired <= hours) return 1;
-        else return 0;
+         for(int i = 0; i< piles.length; i++){
+             
+             hrs += Math.ceil((piles[i]*1.0)/speed);
+         }
+        
+         return hrs <= alwdHrs;
     }
 }
