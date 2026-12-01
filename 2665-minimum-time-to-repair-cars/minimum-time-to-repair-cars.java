@@ -3,6 +3,9 @@ class Solution {
         long maxRank = 0;
         for(int val : ranks) maxRank = Math.max(val, maxRank);
 
+        int[] freqRank = new int[101];
+        for(int val : ranks) freqRank[val]++;
+
         long low = 1, high = maxRank * cars * cars;
 
         long ans = high;
@@ -10,7 +13,7 @@ class Solution {
         while(low <= high){
             long mid = low + (high - low)/2;
 
-            if(check(mid,cars,ranks)){
+            if(check(mid,cars,freqRank)){
                 ans = mid;
                 high = mid - 1;
             }
@@ -21,11 +24,11 @@ class Solution {
         return ans;
     }
 
-    private boolean check(long time, int cars, int[] rank){
+    private boolean check(long time, int cars, int[] freqRank){
         long possibleRepairing = 0;
 
-        for(int r : rank){
-            possibleRepairing += (long)Math.sqrt(time/r);
+        for(int i=1;i<=100;i++){
+            possibleRepairing += (long)Math.sqrt(time/i)* freqRank[i];
         }
 
         return possibleRepairing >= (long)cars;
